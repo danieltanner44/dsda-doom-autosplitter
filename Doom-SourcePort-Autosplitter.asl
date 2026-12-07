@@ -1,17 +1,27 @@
 // ==================================================
-// Doom SourcePort Autosplitter Script - Version: 1.2
+// Doom SourcePort Autosplitter Script - Version: 1.3
 // ==================================================
+// This script acts as an autosplitter for LiveSplit when used with compatible Doom sourceports.
+// The autosplitter operates in either RTA (realtime) or IGT (gametime) modes (as set in the LiveSplit GUI)
+
+// =================
+// State Definitions
+// =================
 // Define states to provide memory addresses for different sourceport versions
 // To allow compatibility for a new or additional versions of a sourceport an associated state block must be added 
 
 // ===========================
 // dsda-doom State Definitions
-//   [Doom and Doom II Only]
 // ===========================
+state("dsda-doom", "dsda-doom_0.30.2") {
+    int gametic: 0x9B61D0;
+    int gamestate: 0x76BA28;
+    int map: 0x768CC4;
+    int attempt: 0x746728;
+    int isMenuOpen: 0x9D7D8C;
+    int isDemoPlaying: 0x87E75C;
+}
 
-// ===========================
-// dsda-doom State Definitions
-// ===========================
 state("dsda-doom", "dsda-doom_0.30.1") {
     int gametic: 0x9AE3B0;
     int gamestate: 0x763C48;
@@ -147,13 +157,15 @@ init
             version = "dsda-doom_0.30.0";
         else if (memory_size == "a7f000")
             version = "dsda-doom_0.30.1";
+        else if (memory_size == "a88000")
+            version = "dsda-doom_0.30.2";
         }
     
     // woof logic block
     else if (process_name == "woof.exe") {
         if (memory_size == "bcd000")
             version = "woof_64_16.0.0";
-        if (memory_size == "a5d000")
+        else if (memory_size == "a5d000")
             version = "woof_32_16.0.0";
         }
     

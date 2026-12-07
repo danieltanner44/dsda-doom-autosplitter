@@ -5,8 +5,9 @@ Note: the autosplitter will autodetect the SourcePort in use and the specific ve
 
 | [dsda-doom](https://github.com/dsda-org/dsda-doom) | [woof](https://github.com/fabiangreffrath/woof) | [nyan-doom](https://github.com/andrikpowell/nyan-doom/) | [crispy-doom](https://github.com/fabiangreffrath/crispy-doom) | [crispy-heretic](https://github.com/fabiangreffrath/crispy-doom) |
 | :---: | :---: | :---: | :---: | :---: |
-| 0.30.1 | 16.0.0 Win64 | 1.6.2 | 7.2.0 | 7.2.0 |
-| 0.30.0 | 16.0.0 Win32 |  |  |  |
+| 0.30.2 | 16.0.0 Win64 | 1.6.2 | 7.2.0 | 7.2.0 |
+| 0.30.1 | 16.0.0 Win32 |  |  |  |
+| 0.30.0 |  |  |  |  |
 | 0.29.4 |  |  |  |  |
 | 0.29.3 |  |  |  |  |
 | 0.29.0 |  |  |  |  |
@@ -84,6 +85,7 @@ If the addresses in Cheat Engine show up as "dsda-doom"+#######, use the value a
 Note: all memory addresses for compatible ports have been saved from Cheat Engine to cheat table files and stored in the following folder:
 \dsda-doom-autosplitter\Cheat_Engine-Memory_Addresses
 This contains the following cheat table files:
++ dsda-doom_0.30.2.CT
 + dsda-doom_0.30.1.CT
 + dsda-doom_0.30.0.CT
 + dsda-doom_0.29.4.CT
