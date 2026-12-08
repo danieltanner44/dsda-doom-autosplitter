@@ -1,0 +1,45 @@
+This test file was created using the all game Skill 4 Speed demo by veovis (Fighter - Berserker), which can be found here:
+https://dsdarchive.com/wads/hexen?level=HexAll
+
+The direct donwload link to this demo submission is here:
+https://dsdarchive.com/files/demos/hexen/794/40bs-951.zip
+
+The demo filename is:
+40bs-951.lmp
+
+The map times and overall time are shown below: 
+
+=======================================================
+Level               	Map    | Map Time | Game Time |
+=======================================================
+Winnowing Hall          Map01  |   0:09   |   0:09    |
+Seven Portals        	Map02  |   0:37   |   0:46    |
+Shadow Wood       		Map13  |   1:28   |   2:14    |
+Caves of Circe			Map09  |   0:26   |   2:40    |
+Shadow Wood				Map13  |   0:19   |   2:59    |
+Hypostyle				Map12  |   0:27   |   3:26    |
+Heresiarch's Seminary	Map27  |   0:39   |   4:05    |
+Castle of Grief			Map22  |   2:15   |   6:20    |
+Gibbet					Map23  |   1:55   |   8:15    |
+Necropolis				Map35  |   0:23   |   8:38    |
+Vivarium				Map39  |   0:12   |   8:50    |
+Necropolis				Map35  |   0:38   |   9:28    |
+Dark Crucible			Map40  |   0:23   |   9:51    |
+
+=======================================================
+Total Time                	 			  |   9:51    |
+=======================================================
+
+Note: the times in the original demo text file and those shown here are slightly different - however, I believe these to be correct.
+
+
+
+
+
+
+
+
+
+
+
+

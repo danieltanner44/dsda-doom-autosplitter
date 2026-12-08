@@ -1,8 +1,8 @@
 // ==================================================
-// Doom SourcePort Autosplitter Script - Version: 1.3
+// Doom SourcePort Autosplitter Script - Version: 1.4
 // ==================================================
 // This script acts as an autosplitter for LiveSplit when used with compatible Doom sourceports.
-// The autosplitter can operate in either RTA (realtime) or IGT (gametime) modes.
+// The autosplitter operates in either RTA (realtime) or IGT (gametime) modes (as set in the LiveSplit GUI)
 
 // =================
 // State Definitions
@@ -13,46 +13,67 @@
 // ===========================
 // dsda-doom State Definitions
 // ===========================
+state("dsda-doom", "dsda-doom_0.30.2") {
+    int gametic: 0x9B61D0;
+    int gamestate: 0x76BA28;
+    int map: 0x768CC4;
+    int attempt: 0x746728;
+    int isMenuOpen: 0x9D7D8C;
+    int isDemoPlaying: 0x87E75C;
+}
+
 state("dsda-doom", "dsda-doom_0.30.1") {
     int gametic: 0x9AE3B0;
     int gamestate: 0x763C48;
+    int map: 0x9D2280;
     int attempt: 0x848BE8;
     int isMenuOpen: 0x9CFF8C;
+    int isDemoPlaying: 0x9D2390;
 }
 
 state("dsda-doom", "dsda-doom_0.30.0") {
     int gametic: 0x99A810;
     int gamestate: 0x753B58;
+    int map: 0x750DF4;
     int attempt: 0x730728;
     int isMenuOpen: 0x9BC3EC;
+    int isDemoPlaying: 0x9BE904;
 }
 
 state("dsda-doom", "dsda-doom_0.29.4") {
     int gametic: 0xAEDB90;
     int gamestate: 0x8A3FA8;
+    int map: 0x8A1244;
     int attempt: 0x881728;
     int isMenuOpen: 0xB0F74C;
+    int isDemoPlaying: 0xB11C78;
 }
 
 state("dsda-doom", "dsda-doom_0.29.3") {
     int gametic: 0xB11090;
     int gamestate: 0x88BE90;
+    int map: 0xB34F40;
     int attempt: 0x970B88;
     int isMenuOpen: 0xB32C4C;
+    int isDemoPlaying: 0xB35164;
 }
 
 state("dsda-doom", "dsda-doom_0.29.0") {
     int gametic: 0x97EF70;
     int gamestate: 0x732590;
+    int map: 0x72F7B4;
     int attempt: 0x8182EC;
     int isMenuOpen: 0x9A0B4C;
+    int isDemoPlaying: 0x9A3064;
 }
 
 state("dsda-doom", "dsda-doom_0.28.3") {
     int gametic: 0x96CA90;
     int gamestate: 0x71FEF0;    
+    int map: 0x71D114;
     int attempt: 0x810AD0;
     int isMenuOpen: 0x98E7DC;
+    int isDemoPlaying: 0x990BE8;
 }
 
 // ======================
@@ -61,15 +82,19 @@ state("dsda-doom", "dsda-doom_0.28.3") {
 state("woof", "woof_64_16.0.0") {
     int gametic: 0xB44074;
     int gamestate: 0x8AE408;
+    int map: 0x8E42E8;
     int attempt: 0xA76168;
     int isMenuOpen: 0xA75668;
+    int isDemoPlaying: 0xB47AA0;
 }
 
 state("woof", "woof_32_16.0.0") {
     int gametic: 0x9E5D34;
     int gamestate: 0x76A0DC;
+    int map: 0x9E8C64;
     int attempt: 0x91EE0C;
     int isMenuOpen: 0x91E3C0;
+    int isDemoPlaying: 0x9E9350;
 }
 
 // ===========================
@@ -78,8 +103,10 @@ state("woof", "woof_32_16.0.0") {
 state("nyan-doom", "nyan-doom_1.6.2") {
     int gametic: 0xA3C990;
     int gamestate: 0x7AB2A0;
+    int map: 0x7A6F84;
     int attempt: 0x76F294;
     int isMenuOpen: 0xA5E5AC;
+    int isDemoPlaying: 0xA60CE4;
 }
 
 // =============================
@@ -88,8 +115,10 @@ state("nyan-doom", "nyan-doom_1.6.2") {
 state("crispy-doom", "crispy-doom_7.2.0") {
     int gametic: 0x127EF0;
     int gamestate: 0x85660;
+    int map: 0x1C495C;
     int attempt: 0x1C4990;
     int isMenuOpen: 0x1C3C44;
+    int isDemoPlaying: 0x1C41D4;
 }
 
 // =================================
@@ -98,8 +127,10 @@ state("crispy-doom", "crispy-doom_7.2.0") {
 state("crispy-heretic", "crispy-heretic_7.2.0") {
     int gametic: 0xE5EF0;
     int gamestate: 0x17B1CC;
+    int map: 0x17B1BC;
     int attempt: 0x17B1D4;
     int isMenuOpen: 0x17B1B4;
+    int isDemoPlaying: 0x17A868;
 }
 
 // =================================
@@ -137,6 +168,8 @@ init
             version = "dsda-doom_0.30.0";
         else if (memory_size == "a7f000")
             version = "dsda-doom_0.30.1";
+        else if (memory_size == "a88000")
+            version = "dsda-doom_0.30.2";
         else version = "UNKNOWN";
         }
     
