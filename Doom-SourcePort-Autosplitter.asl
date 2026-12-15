@@ -1,5 +1,5 @@
 // ==================================================
-// Doom SourcePort Autosplitter Script - Version: 1.4
+// Doom SourcePort Autosplitter Script - Version: 1.5
 // ==================================================
 // This script acts as an autosplitter for LiveSplit when used with compatible Doom sourceports.
 // The autosplitter operates in either RTA (realtime) or IGT (gametime) modes (as set in the LiveSplit GUI)
@@ -143,6 +143,7 @@ state("crispy-hexen", "crispy-hexen_7.2.0") {
     int isMenuOpen: 0x1A2214;
 }
 
+// Runs once when a compatible process is found
 init
 { 
 	// Autodetect source-port and its version based on process name and its memory size
@@ -215,19 +216,25 @@ init
     if (version == "UNKNOWN") {
         MessageBox.Show("A compatible version of the " + process_name.Substring(0, process_name.Length - 4) + " sourceport has not been found! \n\nCheck list of supported versions in the readme file and consider raising a request for this version to be added. \n\nFor further information see the GitHub repository: \nhttps://github.com/danieltanner44/dsda-doom-autosplitter", "Autosplitter Error - Unsupported Sourceport Version", MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
+
 }
 
+// Runs once when script is loaded
 startup {
     vars.totalGameTime = 0;
-    settings.Add("rta_mode", false, "Set splitter for non-demo runs using RTA without load times.");
+    // Force Game Time timing method (used by both IGT and RTA in this script)
+    timer.CurrentTimingMethod = TimingMethod.GameTime;
+    settings.Add("GameTime Mode", true, "Toggle on for GameTime Mode and off for RealTime Mode");
+    settings.SetToolTip("GameTime Mode", "Toggle On - The timing mode is In Game Time (IGT)\nToggle Off - The timing mode is Real Time Attack (RTA)\n\nNote: Automatic resets only occur if demo recording is active!");
 }
 
+// Runs continually until start condition is met
 start {
     // Start only when all pause/menu indicators are gone.
     if (current.isMenuOpen == 0 && current.gamestate == 0) {
         vars.totalGameTime = 0f;
         // In RTA mode, we need to add one tic every level start because DOOM
-        if (settings["rta_mode"]) {
+        if (!settings["GameTime Mode"]) {
             vars.totalGameTime += 1;
         }
                 
@@ -239,7 +246,7 @@ split {
     // Split on change of gamestate (intermission or map changes)
     if (current.gamestate != 0 && old.gamestate == 0) {
         // In RTA mode we need to add one tic every level start because DOOM
-        if (settings["rta_mode"]) {
+        if (!settings["GameTime Mode"]) {
             vars.totalGameTime += 1;
         }
         // In IGT mode this is where we add the current level time to the running total.
@@ -253,7 +260,8 @@ split {
 }
 
 reset {
-    if (!settings["rta_mode"] && current.attempt > old.attempt) {
+    // Reset if demo attempt number increments - there is no automatic reset if a demo is not being recorded
+    if (current.attempt > old.attempt) {
         return true;
     }
 
@@ -263,7 +271,7 @@ reset {
 gameTime {
     // In RTA mode we keep a running total time using delta time because we can no longer
     // rely solely on the level time (for example, to account for saving/loading). 
-    if (settings["rta_mode"]) {
+    if (!settings["GameTime Mode"]) {
         int delta = current.gametic - old.gametic;
         if (delta < 0) {
             delta = 0;
