@@ -1,5 +1,5 @@
 // ==================================================
-// Doom SourcePort Autosplitter Script - Version: 1.3
+// Doom SourcePort Autosplitter Script - Version: 1.4
 // ==================================================
 // This script acts as an autosplitter for LiveSplit when used with compatible Doom sourceports.
 // The autosplitter operates in either RTA (realtime) or IGT (gametime) modes (as set in the LiveSplit GUI)
@@ -133,6 +133,16 @@ state("crispy-heretic", "crispy-heretic_7.2.0") {
     int isDemoPlaying: 0x17A868;
 }
 
+// =================================
+//  crispy-hexen State Definitions
+// =================================
+state("crispy-hexen", "crispy-hexen_7.2.0") {
+    int gametic: 0x38F420;
+    int gamestate: 0x390838;
+    int attempt: 0x390840;
+    int isMenuOpen: 0x1A2214;
+}
+
 init
 { 
 	// Autodetect source-port and its version based on process name and its memory size
@@ -141,6 +151,7 @@ init
     // If a compatible version is not detected the default state will be used (the first state with the correct process name)
 	
     string process_name = modules.First().ModuleName;
+    vars.process_name = process_name;
     string memory_size = Convert.ToString(modules.First().ModuleMemorySize, 16);
 	
     // dsda-doom logic block
@@ -159,6 +170,7 @@ init
             version = "dsda-doom_0.30.1";
         else if (memory_size == "a88000")
             version = "dsda-doom_0.30.2";
+        else version = "UNKNOWN";
         }
     
     // woof logic block
@@ -167,33 +179,46 @@ init
             version = "woof_64_16.0.0";
         else if (memory_size == "a5d000")
             version = "woof_32_16.0.0";
+        else version = "UNKNOWN";
         }
     
     // nyan-doom logic block
     else if (process_name == "nyan-doom.exe") {
         if (memory_size == "b46000")
             version = "nyan-doom_1.6.2";
+        else version = "UNKNOWN";
         }
 
     // crispy-doom logic block
     else if (process_name == "crispy-doom.exe") {
         if (memory_size == "3c5000")
             version = "crispy-doom_7.2.0";
+        else version = "UNKNOWN";
         } 
 
     // crispy-heretic logic block
     else if (process_name == "crispy-heretic.exe") {
         if (memory_size == "374000")
             version = "crispy-heretic_7.2.0";
+        else version = "UNKNOWN";
+        }
+
+    // crispy-hexen logic block
+    else if (process_name == "crispy-hexen.exe") {
+        if (memory_size == "3cb000")
+            version = "crispy-hexen_7.2.0";
+        else version = "UNKNOWN";
         }
 
     print(process_name + " version: " + version + " with memory size: " + memory_size + " detected.");
-
+    // If valid Sourceport found but not a compatible version then show error
+    if (version == "UNKNOWN") {
+        MessageBox.Show("A compatible version of the " + process_name.Substring(0, process_name.Length - 4) + " sourceport has not been found! \n\nCheck list of supported versions in the readme file and consider raising a request for this version to be added. \n\nFor further information see the GitHub repository: \nhttps://github.com/danieltanner44/dsda-doom-autosplitter", "Autosplitter Error - Unsupported Sourceport Version", MessageBoxButtons.OK, MessageBoxIcon.Error);
+    }
 }
 
 startup {
     vars.totalGameTime = 0;
-
     settings.Add("rta_mode", false, "Set splitter for non-demo runs using RTA without load times.");
 }
 
@@ -202,24 +227,22 @@ start {
     if (current.isMenuOpen == 0 && current.gamestate == 0) {
         vars.totalGameTime = 0f;
         // In RTA mode, we need to add one tic every level start because DOOM
-        // doesn't start from tic 0.
         if (settings["rta_mode"]) {
             vars.totalGameTime += 1;
         }
-        
+                
         return true;
     }
 }
 
 split {
-    // Split on level intermission.
-    if (current.gamestate == 1 && old.gamestate == 0) {
-        // In RTA mode, we need to add one tic every level start because DOOM
-        // doesn't start from tic 0.
+    // Split on change of gamestate (intermission or map changes)
+    if (current.gamestate != 0 && old.gamestate == 0) {
+        // In RTA mode we need to add one tic every level start because DOOM
         if (settings["rta_mode"]) {
             vars.totalGameTime += 1;
         }
-        // In demo mode, this is where we add the current level time to the running total.
+        // In IGT mode this is where we add the current level time to the running total.
         else {
             // Use integer division to truncate the ms to match traditional DOOM timing.
             vars.totalGameTime += current.gametic / 35;
@@ -238,28 +261,32 @@ reset {
 }
 
 gameTime {
-    // In RTA mode, we keep a running total using delta time because we can no longer
+    // In RTA mode we keep a running total time using delta time because we can no longer
     // rely solely on the level time (for example, to account for saving/loading). 
     if (settings["rta_mode"]) {
         int delta = current.gametic - old.gametic;
         if (delta < 0) {
             delta = 0;
         }
-
         vars.totalGameTime += delta;
 
         return TimeSpan.FromSeconds(vars.totalGameTime / 35f);
     }
-    // In demo mode, we display the running total + current level time.
-    // Milliseconds are truncated to follow traditional DOOM timing.
+    // In IGT mode we display the running total + current level time
+    // Milliseconds are truncated to follow traditional DOOM timing
     else {
-        // Just return current total during intermissions.
-        // NOTE: Waits one refresh to let the split block run first. 
-        if (current.gamestate != 0 && old.gamestate != 0) {
-            return TimeSpan.FromSeconds(vars.totalGameTime);
-        }
+        if (vars.process_name != "crispy-hexen.exe") {
+            // Just return current total during intermissions.
+            // NOTE: Waits one refresh to let the split block run first. 
+            if (current.gamestate != 0 && old.gamestate != 0) {
+                return TimeSpan.FromSeconds(vars.totalGameTime);
+            }
 
-        return TimeSpan.FromSeconds(vars.totalGameTime + current.gametic / 35);
+            return TimeSpan.FromSeconds(vars.totalGameTime + current.gametic / 35);
+        }
+        else {
+            return TimeSpan.FromSeconds(current.gametic / 35);
+        }
     }
 }
 
